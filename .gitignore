@@ -1,0 +1,6 @@
+# Reference-only design files: never publish
+design/
+HANDOFF.md
+
+# Local editor / tool settings
+.claude/

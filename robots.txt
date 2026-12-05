@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hishammawad99.github.io/HishamPortfolio/sitemap.xml
