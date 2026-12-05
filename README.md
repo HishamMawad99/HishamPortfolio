@@ -69,6 +69,7 @@ Note: search engines only read `robots.txt` at the root of a domain, so on a pro
 
 - **Copy:** edit the text straight in the HTML file. All copy on a page lives in that page's HTML, except the demos (in `js/demo-*.js`).
 - **Images:** put optimised files in `assets/img/` and keep the `width` and `height` attributes in step with the image's real pixel size (they prevent layout shift). Images below the fold keep `loading="lazy" decoding="async"`.
+- **Screenshots come in three sizes:** the full image (`name.jpg`, 1600–1800px) plus `name-1080.jpg` and `name-640.jpg`. Each `<img>` lists all three in `srcset`, so phones download the 640px copy (about 25KB instead of 100–165KB). When you replace a screenshot, replace all three files.
 - **Colours, radii, type sizes:** change the tokens at the top of `css/styles.css`.
 - **CV:** replace `assets/cv/Hisham-Mawad-CV.pdf` and keep the same file name.
 - **Social preview:** `assets/img/og-image.jpg` (1200×630).
