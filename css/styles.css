@@ -85,6 +85,8 @@ body {
 }
 
 img, video { max-width: 100%; }
+/* Screenshots carry a ~1KB blurred preview inline, shown until the real image has loaded. */
+img.lqip { background-size: cover; background-repeat: no-repeat; background-position: center; }
 
 a { color: var(--amber); }
 a:hover { color: var(--amber-hover); }
