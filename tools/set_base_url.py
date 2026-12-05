@@ -55,7 +55,9 @@ def main() -> None:
                 f.write_text(updated, encoding="utf-8", newline="")
                 changed.append(f.relative_to(ROOT).as_posix())
 
-    CONFIG.write_text(json.dumps({"baseUrl": new_url}, indent=2) + "\n", encoding="utf-8")
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    config["baseUrl"] = new_url
+    CONFIG.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     print(f"{old_url} -> {new_url}")
     for name in changed:
         print("  updated", name)

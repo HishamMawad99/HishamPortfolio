@@ -25,8 +25,9 @@ assets/
   img/                      Screenshots, portrait, Power BI pages, og-image.jpg, apple-touch-icon.png
   video/                    rpa-bot.mp4 + rpa-poster.jpg
   cv/Hisham-Mawad-CV.pdf
-site.json                   The base URL, kept in one place
+site.json                   The base URL and the image CDN setting, kept in one place
 tools/set_base_url.py       Rewrites the base URL everywhere (see below)
+tools/set_asset_cdn.py      Points images and the video at jsDelivr (see below)
 sitemap.xml, robots.txt, .nojekyll
 ```
 
@@ -51,7 +52,25 @@ Use a server rather than opening the files directly: the demos are ES modules, a
 1. Push to `main`.
 2. On GitHub: Settings → Pages → Deploy from a branch → `main` / `/ (root)`.
 
-There are no analytics, cookies or third-party scripts beyond Google Fonts.
+There are no analytics, cookies or third-party scripts beyond Google Fonts. Screenshots, the portrait and the RPA video are served by jsDelivr, a free public CDN, from this same repository (see below). It serves files only; it runs no scripts and sets no cookies.
+
+## Images load from jsDelivr
+
+From some networks (Egypt included) GitHub Pages downloads at only a few KB/s, while jsDelivr serves the same files from this repository 20–50× faster. So every screenshot, the portrait and the video point to:
+
+```
+https://cdn.jsdelivr.net/gh/HishamMawad99/HishamPortfolio@<commit-sha>/assets/...
+```
+
+The URL is pinned to a commit, so browsers and the CDN cache each file for a year. The current commit is saved in `site.json` as `assetCdn`. The og:image, favicons and the CV stay on GitHub Pages.
+
+**When you add or replace an image or the video:**
+
+1. Upload the new files to `main` first.
+2. Copy the full SHA of that commit (on GitHub, click "N commits" and use the copy button).
+3. Run `python3 tools/set_asset_cdn.py <that-sha>`, then upload the changed HTML pages.
+
+To go back to plain relative paths, run `python3 tools/set_asset_cdn.py local`. Locally the pages still work either way, but with the CDN on, they show the images from the pinned commit, not the files on your disk.
 
 ## Base URL / moving to a custom domain
 
@@ -61,7 +80,7 @@ The base URL lives in `site.json`. Static HTML can't read it at runtime (canonic
 python3 tools/set_base_url.py https://www.your-domain.com/
 ```
 
-All other links and assets use relative paths, so they need no changes.
+All other links use relative paths, so they need no changes. Images that load from jsDelivr don't depend on the base URL either.
 
 Note: search engines only read `robots.txt` at the root of a domain, so on a project site (`/HishamPortfolio/`) it is ignored until you move to your own domain. The sitemap can still be submitted directly in Google Search Console.
 
@@ -69,7 +88,7 @@ Note: search engines only read `robots.txt` at the root of a domain, so on a pro
 
 - **Copy:** edit the text straight in the HTML file. All copy on a page lives in that page's HTML, except the demos (in `js/demo-*.js`).
 - **Images:** put optimised files in `assets/img/` and keep the `width` and `height` attributes in step with the image's real pixel size (they prevent layout shift). Images below the fold keep `loading="lazy" decoding="async"`.
-- **Screenshots come in three sizes:** the full image (`name.jpg`, 1600–1800px) plus `name-1080.jpg` and `name-640.jpg`. Each `<img>` lists all three in `srcset`, so phones download the 640px copy (about 25KB instead of 100–165KB). When you replace a screenshot, replace all three files.
+- **Screenshots come in three sizes:** the full image (`name.jpg`, 1600–1800px) plus `name-1080.jpg` and `name-640.jpg`. Each `<img>` lists all three in `srcset`, so phones download the 640px copy (about 25KB instead of 100–165KB). When you replace a screenshot, replace all three files, then update the jsDelivr commit (see "Images load from jsDelivr").
 - **Colours, radii, type sizes:** change the tokens at the top of `css/styles.css`.
 - **CV:** replace `assets/cv/Hisham-Mawad-CV.pdf` and keep the same file name.
 - **Social preview:** `assets/img/og-image.jpg` (1200×630).
