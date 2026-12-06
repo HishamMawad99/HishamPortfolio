@@ -1,4 +1,4 @@
-// Demo: Nirvana Suppliers, add a supplier.
+// Demo: Suppliers Platform, add a supplier.
 // Ported from demo-add-supplier.design.html renderVals().
 import { createDemo, esc, windowBar } from './demo-core.js';
 
@@ -115,7 +115,7 @@ function view(S) {
   const bodyLabel = saved ? 'Supplier saved' : 'Step ' + step + ' of 4: ' + LABELS[step - 1];
 
   return `<div class="demo">
-    ${windowBar('Nirvana Suppliers', 'New supplier', 'Role: Editor')}
+    ${windowBar('Suppliers Platform', 'New supplier', 'Role: Editor')}
     <ol class="wiz-steps" aria-label="Progress">${steps}</ol>
     <div class="wiz-body" tabindex="-1" data-key="home" role="group" aria-label="${esc(bodyLabel)}">${body}</div>
     <div class="wiz-foot">

@@ -1,4 +1,4 @@
-// Demo: Nirvana People, HR leave request.
+// Demo: People Portal, HR leave request.
 // Ported from demo-hr-leave.design.html renderVals().
 import { createDemo, esc, windowBar } from './demo-core.js';
 
@@ -133,7 +133,7 @@ function trackView(S, d) {
 function view(S) {
   const d = derive(S);
   return `<div class="demo">
-    ${windowBar('Nirvana People', S.phase === 'form' ? 'New request' : 'My requests', 'Signed in as Sara · Finance')}
+    ${windowBar('People Portal', S.phase === 'form' ? 'New request' : 'My requests', 'Signed in as Sara · Finance')}
     ${S.phase === 'form' ? formView(S, d) : trackView(S, d)}
   </div>`;
 }

@@ -10,7 +10,7 @@ Live: https://hishammawad99.github.io/HishamPortfolio/
 index.html                  Home page
 404.html                    Not-found page (uses absolute /HishamPortfolio/ paths, see below)
 work/
-  nirvana-people.html       Case study 01
+  people-portal.html       Case study 01
   suppliers-platform.html   Case study 02
   operation-requests.html   Case study 03
 css/styles.css              The one shared stylesheet (design tokens at the top, in :root)
